@@ -4425,10 +4425,27 @@ void CopyMon(void *dest, void *src, size_t size)
 u8 GiveMonToPlayer(struct Pokemon *mon)
 {
     s32 i;
+    u8 maxIv = 31;
+    u8 maxEv = 252;
 
     SetMonData(mon, MON_DATA_OT_NAME, gSaveBlock2Ptr->playerName);
     SetMonData(mon, MON_DATA_OT_GENDER, &gSaveBlock2Ptr->playerGender);
     SetMonData(mon, MON_DATA_OT_ID, gSaveBlock2Ptr->playerTrainerId);
+
+    SetMonData(mon, MON_DATA_ATK_IV, &maxIv);
+    SetMonData(mon, MON_DATA_DEF_IV, &maxIv);
+    SetMonData(mon, MON_DATA_SPEED_IV, &maxIv);
+    SetMonData(mon, MON_DATA_SPATK_IV, &maxIv);
+    SetMonData(mon, MON_DATA_SPDEF_IV, &maxIv);
+
+    SetMonData(mon, MON_DATA_HP_EV, &maxEv);
+    SetMonData(mon, MON_DATA_ATK_EV, &maxEv);
+    SetMonData(mon, MON_DATA_DEF_EV, &maxEv);
+    SetMonData(mon, MON_DATA_SPEED_EV, &maxEv);
+    SetMonData(mon, MON_DATA_SPATK_EV, &maxEv);
+    SetMonData(mon, MON_DATA_SPDEF_EV, &maxEv);
+
+    CalculateMonStats(mon);
 
     for (i = 0; i < PARTY_SIZE; i++)
     {
