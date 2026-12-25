@@ -184,6 +184,28 @@ void NewGameInitData(void)
     ClearRoamerLocationData();
     gSaveBlock1Ptr->registeredItem = ITEM_NONE;
     ClearBag();
+    // Starter-pack
+    AddBagItem(ITEM_HM01, 1); // Cut
+    AddBagItem(ITEM_HM02, 1); // Fly
+    AddBagItem(ITEM_HM03, 1); // Surf
+    AddBagItem(ITEM_HM04, 1); // Strength
+    AddBagItem(ITEM_HM05, 1); // Flash
+    AddBagItem(ITEM_HM06, 1); // Rock Smash
+    AddBagItem(ITEM_HM07, 1); // Waterfall
+    AddBagItem(ITEM_HM08, 1); // Dive
+
+    AddBagItem(ITEM_FULL_RESTORE, 99);
+    AddBagItem(ITEM_ESCAPE_ROPE, 99);
+    AddBagItem(ITEM_POKE_BALL, 99);
+    AddBagItem(ITEM_POKE_BALL, 99);
+    AddBagItem(ITEM_POKE_BALL, 99);
+    AddBagItem(ITEM_MAX_REPEL, 99);
+    AddBagItem(ITEM_MAX_REPEL, 99);
+    AddBagItem(ITEM_EXP_SHARE, 99);
+    AddBagItem(ITEM_RARE_CANDY, 99);
+    AddBagItem(ITEM_RARE_CANDY, 99);
+    AddBagItem(ITEM_RARE_CANDY, 99);
+
     NewGameInitPCItems();
     ClearPokeblocks();
     ClearDecorationInventories();
