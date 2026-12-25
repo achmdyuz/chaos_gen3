@@ -196,9 +196,9 @@ void NewGameInitData(void)
 
     AddBagItem(ITEM_FULL_RESTORE, 99);
     AddBagItem(ITEM_ESCAPE_ROPE, 99);
-    AddBagItem(ITEM_POKE_BALL, 99);
-    AddBagItem(ITEM_POKE_BALL, 99);
-    AddBagItem(ITEM_POKE_BALL, 99);
+    AddBagItem(ITEM_MASTER_BALL, 99);
+    AddBagItem(ITEM_MASTER_BALL, 99);
+    AddBagItem(ITEM_MASTER_BALL, 99);
     AddBagItem(ITEM_MAX_REPEL, 99);
     AddBagItem(ITEM_MAX_REPEL, 99);
     AddBagItem(ITEM_EXP_SHARE, 99);
