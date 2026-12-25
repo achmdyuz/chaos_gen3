@@ -1204,7 +1204,7 @@ static void Cmd_attackstring(void)
 
 static void Cmd_ppreduce(void)
 {
-    s32 ppToDeduct = 1;
+    s32 ppToDeduct = 0;
 
     if (gBattleControllerExecFlags)
         return;
