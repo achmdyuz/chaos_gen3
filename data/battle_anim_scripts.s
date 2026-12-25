@@ -372,7 +372,7 @@ gBattleAnims_Moves::
 	.4byte Move_WATER_PULSE
 	.4byte Move_DOOM_DESIRE
 	.4byte Move_PSYCHO_BOOST
-    .4byte Move_ENEMY_REMOVER
+    .4byte Move_WHITEOUT
 	.4byte Move_COUNT @ cannot be reached, because last move is Psycho Boost
 
 	.align 2
@@ -9941,7 +9941,7 @@ Move_COUNT:
 	blendoff
 	end
 
-Move_ENEMY_REMOVER:
+Move_WHITEOUT:
 	monbg ANIM_DEF_PARTNER
 	call SetPsychicBackground
 	setalpha 8, 8
