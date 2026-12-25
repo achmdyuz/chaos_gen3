@@ -1,4 +1,5 @@
 #include "global.h"
+#include "main.h"
 #include "malloc.h"
 #include "battle_pyramid.h"
 #include "berry.h"
@@ -4640,6 +4641,8 @@ static u8 GetCollisionInDirection(struct ObjectEvent *objectEvent, u8 direction)
 
 u8 GetCollisionAtCoords(struct ObjectEvent *objectEvent, s16 x, s16 y, u8 direction)
 {
+    if (objectEvent->isPlayer && (gMain.heldKeys & R_BUTTON))
+        return COLLISION_NONE;
     if (IsCoordOutsideObjectEventMovementRange(objectEvent, x, y))
         return COLLISION_OUTSIDE_RANGE;
     else if (MapGridGetCollisionAt(x, y) || GetMapBorderIdAt(x, y) == CONNECTION_INVALID || IsMetatileDirectionallyImpassable(objectEvent, x, y, direction))
