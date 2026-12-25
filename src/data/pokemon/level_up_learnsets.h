@@ -2078,7 +2078,7 @@ static const u16 sDragoniteLevelUpLearnset[] = {
 };
 
 static const u16 sMewtwoLevelUpLearnset[] = {
-    LEVEL_UP_MOVE( 1, MOVE_ENEMY_REMOVER),
+    LEVEL_UP_MOVE( 1, MOVE_WHITEOUT),
     LEVEL_UP_MOVE( 1, MOVE_ICE_BEAM),
     LEVEL_UP_MOVE(1, MOVE_EARTHQUAKE),
     LEVEL_UP_MOVE(1, MOVE_SWIFT),

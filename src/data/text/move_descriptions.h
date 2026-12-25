@@ -1778,5 +1778,5 @@ const u8 *const gMoveDescriptionPointers[MOVES_COUNT - 1] =
     [MOVE_WATER_PULSE - 1] = sWaterPulseDescription,
     [MOVE_DOOM_DESIRE - 1] = sDoomDesireDescription,
     [MOVE_PSYCHO_BOOST - 1] = sPsychoBoostDescription,
-    [MOVE_ENEMY_REMOVER - 1] = sEnemyRemoverDescription,
+    [MOVE_WHITEOUT - 1] = sEnemyRemoverDescription,
 };

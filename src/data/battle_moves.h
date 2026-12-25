@@ -4616,15 +4616,15 @@ const struct BattleMove gBattleMoves[MOVES_COUNT] =
     },
 
 
-    [MOVE_ENEMY_REMOVER] =
+    [MOVE_WHITEOUT] =
     {
         .effect = EFFECT_SPECIAL_DEFENSE_DOWN_HIT,
         .power = 255,
         .type = TYPE_DRAGON,
         .accuracy = 100,
-        .pp = 40,
+        .pp = 55,
         .secondaryEffectChance = 100,
-        .target = MOVE_TARGET_SELECTED,
+        .target = MOVE_TARGET_BOTH,
         .priority = 7,
         /* .flags = FLAG_PROTECT_AFFECTED | FLAG_MIRROR_MOVE_AFFECTED, */
         .flags = 0,
