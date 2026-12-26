@@ -17,10 +17,12 @@
 #include "tv.h"
 #include "wild_encounter.h"
 #include "constants/abilities.h"
+#include "constants/flags.h"
 #include "constants/game_stat.h"
 #include "constants/items.h"
 #include "constants/layouts.h"
 #include "constants/weather.h"
+
 
 extern const u8 EventScript_RepelWoreOff[];
 
@@ -554,7 +556,7 @@ bool8 StandardWildEncounter(u16 curMetatileBehavior, u16 prevMetatileBehavior)
     u16 headerId;
     struct Roamer *roamer;
 
-    if (sWildEncountersDisabled == TRUE)
+    if (sWildEncountersDisabled == TRUE || FlagGet(FLAG_WILD_ENCOUNTERS_OFF))
         return FALSE;
 
     headerId = GetCurrentMapWildMonHeaderId();
@@ -668,6 +670,12 @@ bool8 StandardWildEncounter(u16 curMetatileBehavior, u16 prevMetatileBehavior)
 void RockSmashWildEncounter(void)
 {
     u16 headerId = GetCurrentMapWildMonHeaderId();
+
+    if (FlagGet(FLAG_WILD_ENCOUNTERS_OFF))
+    {
+        gSpecialVar_Result = FALSE;
+        return;
+    }
 
     if (headerId != HEADER_NONE)
     {
