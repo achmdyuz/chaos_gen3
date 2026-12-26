@@ -1,4 +1,4 @@
-/rou/rou/rou
+{
   "wild_encounter_groups": [
     {
       "label": "gWildMonHeaders",
@@ -267,7 +267,7 @@
               {
                 "min_level": 2,
                 "max_level": 2,
-                "species": "SPECIES_MEW"
+                "species": "SPECIES_POOCHYENA"
               },
               {
                 "min_level": 3,
