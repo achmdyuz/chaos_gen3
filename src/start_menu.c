@@ -44,6 +44,7 @@
 #include "window.h"
 #include "union_room.h"
 #include "constants/battle_frontier.h"
+#include "constants/pokemon.h"
 #include "constants/rgb.h"
 #include "constants/songs.h"
 
@@ -62,7 +63,8 @@ enum
     MENU_ACTION_PLAYER_LINK,
     MENU_ACTION_REST_FRONTIER,
     MENU_ACTION_RETIRE_FRONTIER,
-    MENU_ACTION_PYRAMID_BAG
+    MENU_ACTION_PYRAMID_BAG,
+    MENU_ACTION_NATURE
 };
 
 // Save status
@@ -103,6 +105,7 @@ static bool8 StartMenuSafariZoneRetireCallback(void);
 static bool8 StartMenuLinkModePlayerNameCallback(void);
 static bool8 StartMenuBattlePyramidRetireCallback(void);
 static bool8 StartMenuBattlePyramidBagCallback(void);
+static bool8 StartMenuNatureCallback(void);
 
 // Menu callbacks
 static bool8 SaveStartCallback(void);
@@ -179,6 +182,67 @@ static const struct WindowTemplate sWindowTemplate_PyramidPeak = {
     .baseBlock = 0x8
 };
 
+
+static const u8 sChaosNature_RND[] = _("NAT:RND");
+static const u8 sChaosNature_HRD[] = _("NAT:HRD");
+static const u8 sChaosNature_LON[] = _("NAT:LON");
+static const u8 sChaosNature_BRV[] = _("NAT:BRV");
+static const u8 sChaosNature_ADM[] = _("NAT:ADM");
+static const u8 sChaosNature_NGT[] = _("NAT:NGT");
+static const u8 sChaosNature_BLD[] = _("NAT:BLD");
+static const u8 sChaosNature_DOC[] = _("NAT:DOC");
+static const u8 sChaosNature_RLX[] = _("NAT:RLX");
+static const u8 sChaosNature_IMP[] = _("NAT:IMP");
+static const u8 sChaosNature_LAX[] = _("NAT:LAX");
+static const u8 sChaosNature_TMD[] = _("NAT:TMD");
+static const u8 sChaosNature_HST[] = _("NAT:HST");
+static const u8 sChaosNature_SER[] = _("NAT:SER");
+static const u8 sChaosNature_JLY[] = _("NAT:JLY");
+static const u8 sChaosNature_NAV[] = _("NAT:NAV");
+static const u8 sChaosNature_MOD[] = _("NAT:MOD");
+static const u8 sChaosNature_MLD[] = _("NAT:MLD");
+static const u8 sChaosNature_QUT[] = _("NAT:QUT");
+static const u8 sChaosNature_BSH[] = _("NAT:BSH");
+static const u8 sChaosNature_RSH[] = _("NAT:RSH");
+static const u8 sChaosNature_CLM[] = _("NAT:CLM");
+static const u8 sChaosNature_GNT[] = _("NAT:GNT");
+static const u8 sChaosNature_SSY[] = _("NAT:SSY");
+static const u8 sChaosNature_CRF[] = _("NAT:CRF");
+static const u8 sChaosNature_QRK[] = _("NAT:QRK");
+
+static const u8 *GetChaosNatureLabel(u16 cur)
+{
+    switch (cur)
+    {
+    case NATURE_HARDY + 1:   return sChaosNature_HRD;
+    case NATURE_LONELY + 1:  return sChaosNature_LON;
+    case NATURE_BRAVE + 1:   return sChaosNature_BRV;
+    case NATURE_ADAMANT + 1: return sChaosNature_ADM;
+    case NATURE_NAUGHTY + 1: return sChaosNature_NGT;
+    case NATURE_BOLD + 1:    return sChaosNature_BLD;
+    case NATURE_DOCILE + 1:  return sChaosNature_DOC;
+    case NATURE_RELAXED + 1: return sChaosNature_RLX;
+    case NATURE_IMPISH + 1:  return sChaosNature_IMP;
+    case NATURE_LAX + 1:     return sChaosNature_LAX;
+    case NATURE_TIMID + 1:   return sChaosNature_TMD;
+    case NATURE_HASTY + 1:   return sChaosNature_HST;
+    case NATURE_SERIOUS + 1: return sChaosNature_SER;
+    case NATURE_JOLLY + 1:   return sChaosNature_JLY;
+    case NATURE_NAIVE + 1:   return sChaosNature_NAV;
+    case NATURE_MODEST + 1:  return sChaosNature_MOD;
+    case NATURE_MILD + 1:    return sChaosNature_MLD;
+    case NATURE_QUIET + 1:   return sChaosNature_QUT;
+    case NATURE_BASHFUL + 1: return sChaosNature_BSH;
+    case NATURE_RASH + 1:    return sChaosNature_RSH;
+    case NATURE_CALM + 1:    return sChaosNature_CLM;
+    case NATURE_GENTLE + 1:  return sChaosNature_GNT;
+    case NATURE_SASSY + 1:   return sChaosNature_SSY;
+    case NATURE_CAREFUL + 1: return sChaosNature_CRF;
+    case NATURE_QUIRKY + 1:  return sChaosNature_QRK;
+    default:                 return sChaosNature_RND;
+    }
+}
+
 static const struct MenuAction sStartMenuItems[] =
 {
     [MENU_ACTION_POKEDEX]         = {gText_MenuPokedex, {.u8_void = StartMenuPokedexCallback}},
@@ -193,7 +257,8 @@ static const struct MenuAction sStartMenuItems[] =
     [MENU_ACTION_PLAYER_LINK]     = {gText_MenuPlayer,  {.u8_void = StartMenuLinkModePlayerNameCallback}},
     [MENU_ACTION_REST_FRONTIER]   = {gText_MenuRest,    {.u8_void = StartMenuSaveCallback}},
     [MENU_ACTION_RETIRE_FRONTIER] = {gText_MenuRetire,  {.u8_void = StartMenuBattlePyramidRetireCallback}},
-    [MENU_ACTION_PYRAMID_BAG]     = {gText_MenuBag,     {.u8_void = StartMenuBattlePyramidBagCallback}}
+    [MENU_ACTION_PYRAMID_BAG]     = {gText_MenuBag,     {.u8_void = StartMenuBattlePyramidBagCallback}},
+    [MENU_ACTION_NATURE]          = {gText_MenuNature,  {.u8_void = StartMenuNatureCallback}}
 };
 
 static const struct BgTemplate sBgTemplates_LinkBattleSave[] =
@@ -331,6 +396,7 @@ static void BuildNormalStartMenu(void)
     }
 
     AddStartMenuAction(MENU_ACTION_PLAYER);
+    AddStartMenuAction(MENU_ACTION_NATURE);
     AddStartMenuAction(MENU_ACTION_SAVE);
     AddStartMenuAction(MENU_ACTION_OPTION);
     AddStartMenuAction(MENU_ACTION_EXIT);
@@ -455,6 +521,11 @@ static bool32 PrintStartMenuActions(s8 *pIndex, u32 count)
         if (sStartMenuItems[sCurrentStartMenuActions[index]].func.u8_void == StartMenuPlayerNameCallback)
         {
             PrintPlayerNameOnWindow(GetStartMenuWindowId(), sStartMenuItems[sCurrentStartMenuActions[index]].text, 8, (index << 4) + 9);
+        }
+        else if (sStartMenuItems[sCurrentStartMenuActions[index]].func.u8_void == StartMenuNatureCallback)
+        {
+            u16 cur = VarGet(VAR_CHAOS_WILD_NATURE);
+            AddTextPrinterParameterized(GetStartMenuWindowId(), FONT_NORMAL, GetChaosNatureLabel(cur), 8, (index << 4) + 9, TEXT_SKIP_DRAW, NULL);
         }
         else
         {
@@ -618,7 +689,8 @@ static bool8 HandleStartMenuInput(void)
         if (gMenuCallback != StartMenuSaveCallback
             && gMenuCallback != StartMenuExitCallback
             && gMenuCallback != StartMenuSafariZoneRetireCallback
-            && gMenuCallback != StartMenuBattlePyramidRetireCallback)
+            && gMenuCallback != StartMenuBattlePyramidRetireCallback
+            && gMenuCallback != StartMenuNatureCallback)
         {
            FadeScreen(FADE_TO_BLACK, 0);
         }
@@ -803,6 +875,20 @@ static bool8 StartMenuBattlePyramidBagCallback(void)
         return TRUE;
     }
 
+    return FALSE;
+}
+
+static bool8 StartMenuNatureCallback(void)
+{
+    u16 cur = VarGet(VAR_CHAOS_WILD_NATURE);
+
+    cur = (cur >= NUM_NATURES) ? 0 : (cur + 1);
+    VarSet(VAR_CHAOS_WILD_NATURE, cur);
+
+    ClearStdWindowAndFrame(GetStartMenuWindowId(), FALSE);
+    RemoveStartMenuWindow();
+    InitStartMenu();
+    gMenuCallback = HandleStartMenuInput;
     return FALSE;
 }
 

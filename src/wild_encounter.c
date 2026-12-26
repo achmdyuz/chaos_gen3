@@ -336,10 +336,14 @@ static u16 GetCurrentMapWildMonHeaderId(void)
 
 static u8 PickWildMonNature(void)
 {
+    u16 forcedNature = VarGet(VAR_CHAOS_WILD_NATURE);
     u8 i;
     u8 j;
     struct Pokeblock *safariPokeblock;
     u8 natures[NUM_NATURES];
+
+    if (forcedNature > 0 && forcedNature <= NUM_NATURES)
+        return forcedNature - 1;
 
     if (GetSafariZoneFlag() == TRUE && Random() % 100 < 80)
     {

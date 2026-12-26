@@ -3026,4 +3026,7 @@ extern const u8 gText_BoxName[];
 extern const u8 gText_PkmnsNickname[];
 extern const u8 gText_TellHimTheWords[];
 
+// Natural Selection
+extern const u8 gText_MenuNature[];
+
 #endif // GUARD_STRINGS_H
