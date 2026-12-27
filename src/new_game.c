@@ -201,7 +201,7 @@ void NewGameInitData(void)
     AddBagItem(ITEM_MASTER_BALL, 99);
     AddBagItem(ITEM_MAX_REVIVE, 99);
     AddBagItem(ITEM_LUCKY_EGG, 99);
-    AddBagItem(ITEM_MAX_ELIXER, 99);
+    AddBagItem(ITEM_MAX_ELIXIR, 99);
     AddBagItem(ITEM_EXP_SHARE, 99);
     AddBagItem(ITEM_RARE_CANDY, 99);
     AddBagItem(ITEM_RARE_CANDY, 99);
