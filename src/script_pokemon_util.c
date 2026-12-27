@@ -18,6 +18,7 @@
 #include "pokemon.h"
 #include "random.h"
 #include "script.h"
+#include "chaos_nature.h"
 #include "sprite.h"
 #include "string_util.h"
 #include "tv.h"
@@ -63,9 +64,13 @@ u8 ScriptGiveMon(u16 species, u8 level, u16 item, u32 unused1, u32 unused2, u8 u
     u16 nationalDexNum;
     int sentToPc;
     u8 heldItem[2];
+    u8 forcedNature;
     struct Pokemon mon;
 
-    CreateMon(&mon, species, level, USE_RANDOM_IVS, FALSE, 0, OT_ID_PLAYER_ID, 0);
+    if (Chaos_TryGetForcedNature(&forcedNature))
+        CreateMonWithNature(&mon, species, level, USE_RANDOM_IVS, forcedNature);
+    else
+        CreateMon(&mon, species, level, USE_RANDOM_IVS, FALSE, 0, OT_ID_PLAYER_ID, 0);
     heldItem[0] = item;
     heldItem[1] = item >> 8;
     SetMonData(&mon, MON_DATA_HELD_ITEM, heldItem);
@@ -137,9 +142,13 @@ bool8 DoesPartyHaveEnigmaBerry(void)
 void CreateScriptedWildMon(u16 species, u8 level, u16 item)
 {
     u8 heldItem[2];
+    u8 forcedNature;
 
     ZeroEnemyPartyMons();
-    CreateMon(&gEnemyParty[0], species, level, USE_RANDOM_IVS, 0, 0, OT_ID_PLAYER_ID, 0);
+    if (Chaos_TryGetForcedNature(&forcedNature))
+        CreateMonWithNature(&gEnemyParty[0], species, level, USE_RANDOM_IVS, forcedNature);
+    else
+        CreateMon(&gEnemyParty[0], species, level, USE_RANDOM_IVS, 0, 0, OT_ID_PLAYER_ID, 0);
     if (item)
     {
         heldItem[0] = item;

@@ -16,6 +16,7 @@
 #include "script.h"
 #include "tv.h"
 #include "wild_encounter.h"
+#include "chaos_nature.h"
 #include "constants/abilities.h"
 #include "constants/game_stat.h"
 #include "constants/items.h"
@@ -334,14 +335,14 @@ static u16 GetCurrentMapWildMonHeaderId(void)
 
 static u8 PickWildMonNature(void)
 {
-    u16 forcedNature = VarGet(VAR_CHAOS_WILD_NATURE);
+    u8 forcedNature;
     u8 i;
     u8 j;
     struct Pokeblock *safariPokeblock;
     u8 natures[NUM_NATURES];
 
-    if (forcedNature > 0 && forcedNature <= NUM_NATURES)
-        return forcedNature - 1;
+    if (Chaos_TryGetForcedNature(&forcedNature))
+        return forcedNature;
 
     if (GetSafariZoneFlag() == TRUE && Random() % 100 < 80)
     {

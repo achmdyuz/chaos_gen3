@@ -2,6 +2,7 @@
 #include "pokemon.h"
 #include "battle.h"
 #include "daycare.h"
+#include "chaos_nature.h"
 #include "string_util.h"
 #include "mail.h"
 #include "pokemon_storage_system.h"
@@ -459,6 +460,17 @@ static void _TriggerPendingDaycareEgg(struct DayCare *daycare)
 
     SeedRng2(gMain.vblankCounter2);
     parent = GetParentToInheritNature(daycare);
+
+    {
+        u8 forcedNature;
+        if (Chaos_TryGetForcedNature(&forcedNature))
+        {
+            u32 basePid = (Random2() << 16) | ((Random() % 0xfffe) + 1);
+            daycare->offspringPersonality = Chaos_ForcePersonalityNature(basePid, forcedNature);
+            FlagSet(FLAG_PENDING_DAYCARE_EGG);
+            return;
+        }
+    }
 
     // don't inherit nature
     if (parent < 0)
