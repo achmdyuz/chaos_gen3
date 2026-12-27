@@ -49,7 +49,7 @@
               {
                 "min_level": 2,
                 "max_level": 2,
-                "species": "SPECIES_MEW"
+                "species": "SPECIES_MEWTWO"
               },
               {
                 "min_level": 2,
@@ -282,47 +282,47 @@
               {
                 "min_level": 4,
                 "max_level": 4,
-                "species": "SPECIES_MEW"
+                "species": "SPECIES_LUGIA"
               },
               {
                 "min_level": 2,
                 "max_level": 2,
-                "species": "SPECIES_MEW"
+                "species": "SPECIES_LUGIA"
               },
               {
                 "min_level": 3,
                 "max_level": 3,
-                "species": "SPECIES_MEW"
+                "species": "SPECIES_HO_OH"
               },
               {
                 "min_level": 3,
                 "max_level": 3,
-                "species": "SPECIES_MEW"
+                "species": "SPECIES_HO_OH"
               },
               {
                 "min_level": 4,
                 "max_level": 4,
-                "species": "SPECIES_MEW"
+                "species": "SPECIES_JIRACHI"
               },
               {
                 "min_level": 3,
                 "max_level": 3,
-                "species": "SPECIES_MEW"
+                "species": "SPECIES_JIRACHI"
               },
               {
                 "min_level": 3,
                 "max_level": 3,
-                "species": "SPECIES_MEW"
+                "species": "SPECIES_CELEBI"
               },
               {
                 "min_level": 2,
                 "max_level": 2,
-                "species": "SPECIES_MEW"
+                "species": "SPECIES_MEWTWO"
               },
               {
                 "min_level": 4,
                 "max_level": 4,
-                "species": "SPECIES_MEW"
+                "species": "SPECIES_MEWTWO"
               }
             ]
           },
