@@ -4432,6 +4432,7 @@ u8 GiveMonToPlayer(struct Pokemon *mon)
     SetMonData(mon, MON_DATA_OT_GENDER, &gSaveBlock2Ptr->playerGender);
     SetMonData(mon, MON_DATA_OT_ID, gSaveBlock2Ptr->playerTrainerId);
 
+    SetMonData(mon, MON_DATA_HP_IV, &maxIv);
     SetMonData(mon, MON_DATA_ATK_IV, &maxIv);
     SetMonData(mon, MON_DATA_DEF_IV, &maxIv);
     SetMonData(mon, MON_DATA_SPEED_IV, &maxIv);
